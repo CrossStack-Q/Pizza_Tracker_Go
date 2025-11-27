@@ -1,67 +1,136 @@
-# 🍕 Pizza Track — Real-Time Pizza Tracking App (Golang + SSE)
+# 🍕 Pizza Track  
+### Real-Time Pizza Ordering & Tracking System (Golang + Gin + SSE)
 
-A full-stack real-time pizza ordering and tracking web application built using Go (Golang), Gin, GORM, and Server-Sent Events (SSE).
+Pizza Track is a full-stack real-time pizza ordering and tracking web application built using Golang, Gin, GORM, and Server-Sent Events (SSE).
 
-Customers can place pizza orders and track their status live, while admins manage everything through a secure dashboard.
+Customers can place orders and track their pizza status live.  
+Admins can manage all orders through a secure dashboard with real-time notifications.
 
-## 📸 Project Screenshots
-(Replace these links with real images)
+------------------------------------------------------------
 
-Customer Interface:
-https://dummyimage.com/800x400/000/fff.png&text=Customer+UI+Screenshot
+## 📸 Screenshots  
+(Replace these with real images)
 
-Real-Time Tracker:
-https://dummyimage.com/800x400/111/fff.png&text=Order+Tracker
+Customer Interface:  
+https://dummyimage.com/800x400/000/fff.png&text=Customer+UI
 
-Admin Dashboard:
-https://dummyimage.com/800x400/333/fff.png&text=Admin+Dashboard
+Live Order Tracking:  
+https://dummyimage.com/800x400/222/fff.png&text=Order+Tracking+Page
 
-## 🔥 Features
+Admin Dashboard:  
+https://dummyimage.com/800x400/444/fff.png&text=Admin+Dashboard
+
+------------------------------------------------------------
+
+## 🚀 Features Overview
 
 Customer Features:
-- Place pizza orders (name, phone, address, pizzas list)
-- Unique tracking page
-- Live status updates via SSE
-- Status flow: Order Placed → Preparing → Baking → Quality Check → Ready
+- Submit personal details & multiple pizza items
+- Unique tracking ID
+- Real-time order tracking via SSE
+- Order status flow: Order Placed → Preparing → Baking → Quality Check → Ready
 
-Admin Features:
-- Secure login/logout
-- Manage active orders
-- Real-time new order notifications
-- Update status with SSE broadcast
-- View detailed order items
+Admin Dashboard Features:
+- Secure login (gin-sessions)
+- View active/pending orders
+- Real-time "New Order" notifications
+- Update order status instantly via SSE
+- View pizza items & special notes
+
+------------------------------------------------------------
 
 ## 🧱 Tech Stack
-Backend: Go, Gin, GORM, SSE, gin-sessions, validator, shortid, bcrypt  
-Frontend: HTML, CSS, Vanilla JS for SSE  
 
-## 🗄 Database Models
-Order, OrderItem, Admin/User
+Backend:
+- Golang, Gin, GORM
+- SSE (Real-time events)
+- gin-sessions
+- go-playground/validator
+- shortid
+- bcrypt
+- sync.RWMutex
 
-## 🔗 Real-Time Architecture
-SSE using Broker pattern with RWMutex for safe concurrent broadcasting.
+Frontend:
+- HTML, CSS
+- Vanilla JavaScript (SSE listeners)
 
-## 🧩 Backend Flowchart
+------------------------------------------------------------
+
+## 🗄 Database Models (GORM)
+
+Order:
+- ID (ShortID)
+- CustomerName, Phone, Address
+- Status, CreatedAt
+- OrderItems (one-to-many)
+
+OrderItem:
+- PizzaName
+- Size
+- SpecialInstructions
+- OrderID (FK)
+
+Admin:
+- Username
+- PasswordHash
+
+------------------------------------------------------------
+
+## 🔗 SSE Architecture (Broker Pattern)
+
+The Broker manages:
+- Connected clients
+- Per-order event channels
+- Broadcasting updates to:
+  - Customer Tracking UI
+  - Admin Dashboard
+
+Concurrency handled using sync.RWMutex.
+
+------------------------------------------------------------
+
+## 🧩 Backend Flowchart  
+(Replace with real image)
 https://dummyimage.com/900x500/555/fff.png&text=Backend+Flowchart
 
-## 🎥 Demo Video
+------------------------------------------------------------
+
+## 🎥 YouTube Demo  
 https://www.youtube.com/watch?v=VIDEO_ID
 
-## 📁 Suggested Structure
-/cmd/server  
-/internal/models  
-/internal/controllers  
-/internal/services  
-/internal/repositories  
-/internal/sse  
-/web/templates  
-/web/static  
+------------------------------------------------------------
 
-## 🚀 Running
-git clone repo  
-go mod tidy  
+## 📁 Project Structure (Suggested)
+
+cmd/server/main.go  
+internal/models  
+internal/controllers  
+internal/services  
+internal/repositories  
+internal/sse  
+web/templates  
+web/static  
+
+------------------------------------------------------------
+
+## 🛠 Setup Instructions
+
+1. Clone:
+git clone https://github.com/yourname/pizza-track
+
+2. Install deps:
+go mod tidy
+
+3. Run server:
 go run cmd/server/main.go
 
-## 📚 Future Enhancements
-Dark mode, WebSockets, Delivery tracking, Order history.
+------------------------------------------------------------
 
+## 📚 Future Enhancements
+- WebSocket Support
+- Dark Mode UI
+- Delivery Tracking Map
+- Admin Analytics
+- Mobile Responsive UI
+
+------------------------------------------------------------
